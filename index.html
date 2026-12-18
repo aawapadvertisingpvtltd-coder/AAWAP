@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAWAP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:white}
+header{padding:20px;background:#151d32;display:flex;justify-content:space-between;align-items:center}
+h1{color:#21d49b;margin:0}
+nav{display:flex;gap:10px;padding:15px;flex-wrap:wrap}
+button{background:#202d46;color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer}
+button.active,button:hover{background:#087f60}
+main{padding:20px;max-width:1000px;margin:auto}
+.card{background:#151d32;padding:20px;border-radius:14px;margin-bottom:15px}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#202d46;color:white;border:1px solid #34445f;border-radius:8px}
+textarea{min-height:100px}
+.chat{height:220px;overflow:auto;background:#0b1020;padding:12px;border-radius:8px;margin:10px 0}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.status{color:#21d49b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AAWAP</h1>
+<span>AI BUSINESS WORKSPACE</span>
+</header>
+
+<nav>
+<button onclick="show('dashboard',this)" class="active">Dashboard</button>
+<button onclick="show('neha',this)">Neha AI</button>
+<button onclick="show('arya',this)">Arya AI</button>
+<button onclick="show('whatsapp',this)">WhatsApp</button>
+<button onclick="show('marketing',this)">Marketing</button>
+<button onclick="show('scheduler',this)">Scheduler</button>
+<button onclick="show('settings',this)">Settings</button>
+</nav>
+
+<main>
+
+<section id="dashboard">
+<div class="card">
+<h2>Welcome to AAWAP</h2>
+<p>Your Personal AI and Business Marketing Platform.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>Neha AI</h3><p>Personal Assistant</p></div>
+<div class="card"><h3>Arya AI</h3><p>Business Assistant</p></div>
+<div class="card"><h3>Social Marketing</h3><p>Manage Social Media</p></div>
+<div class="card"><h3>Auto Posting</h3><p>Schedule Daily Posts</p></div>
+</div>
+</section>
+
+<section id="neha" class="hidden">
+<div class="card">
+<h2>Neha AI Assistant</h2>
+<div id="nehaChat" class="chat"></div>
+<input id="nehaInput" placeholder="Write your message...">
+<button onclick="sendChat('neha')">Send</button>
+</div>
+</section>
+
+<section id="arya" class="hidden">
+<div class="card">
+<h2>Arya Business Assistant</h2>
+<div id="aryaChat" class="chat"></div>
+<input id="aryaInput" placeholder="Write your business question...">
+<button onclick="sendChat('arya')">Send</button>
+</div>
+</section>
+
+<section id="whatsapp" class="hidden">
+<div class="card">
+<h2>WhatsApp Connection</h2>
+<p class="status">Connection: Not Connected</p>
+<p>Connect your WhatsApp using the official supported integration.</p>
+<button onclick="window.open('https://web.whatsapp.com','_blank')">Open WhatsApp Web</button>
+</div>
+</section>
+
+<section id="marketing" class="hidden">
+<div class="card">
+<h2>AI Marketing Center</h2>
+<textarea id="post" placeholder="Write your business details or post topic..."></textarea>
+<button onclick="generatePost()">Generate Post</button>
+<textarea id="result" placeholder="Generated post will appear here..."></textarea>
+<h3>Social Media Platforms</h3>
+<div class="grid">
+<div class="card">WhatsApp</div>
+<div class="card">Instagram</div>
+<div class="card">Facebook</div>
+</div>
+<p>Publishing requires supported account connections and permissions.</p>
+</div>
+</section>
+
+<section id="scheduler" class="hidden">
+<div class="card">
+<h2>Post Scheduler</h2>
+<input type="date" id="postDate">
+<input type="time" id="postTime">
+<textarea id="scheduledPost" placeholder="Post content..."></textarea>
+<button onclick="schedulePost()">Save Schedule</button>
+<div id="scheduleList"></div>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="card">
+<h2>Account Settings</h2>
+<input placeholder="Business Name">
+<input placeholder="Email Address">
+<input type="password" id="apiKey" placeholder="Gemini API Key">
+<button onclick="saveSettings()">Save Settings</button>
+<p id="settingsStatus"></p>
+</div>
+</section>
+
+</main>
+
+<script>
+function show(id,btn){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+function sendChat(type){
+const input=document.getElementById(type+'Input');
+const chat=document.getElementById(type+'Chat');
+if(!input.value.trim())return;
+const message=document.createElement('p');
+message.textContent='You: '+input.value;
+chat.appendChild(message);
+const reply=document.createElement('p');
+reply.textContent='AI connection is not configured yet.';
+chat.appendChild(reply);
+input.value='';
+chat.scrollTop=chat.scrollHeight;
+}
+
+function generatePost(){
+const topic=document.getElementById('post').value;
+if(!topic)return;
+document.getElementById('result').value=
+'Discover more about '+topic+'. Contact us today to learn more!';
+}
+
+function schedulePost(){
+const date=document.getElementById('postDate').value;
+const time=document.getElementById('postTime').value;
+const content=document.getElementById('scheduledPost').value;
+if(!date||!time||!content)return;
+const item=document.createElement('p');
+item.textContent=date+' '+time+' - '+content;
+document.getElementById('scheduleList').appendChild(item);
+}
+
+function saveSettings(){
+localStorage.setItem('aawap_api_key',document.getElementById('apiKey').value);
+document.getElementById('settingsStatus').textContent='Settings saved.';
+}
+</script>
+
+</body>
+</html>
